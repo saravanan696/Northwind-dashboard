@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northwind Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Toggle navigation">
+    <div class="top">
+      <a href="#" class="brand"><span class="logo"></span><span class="label">Northwind</span></a>
+      <label for="menu" class="menu-btn">☰</label>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="#overview" class="active" title="Dashboard"><span>🏠</span><span class="label">Dashboard</span></a>
+      <a href="#orders" title="Orders"><span>🧾</span><span class="label">Orders</span></a>
+      <a href="#statistics" title="Statistics"><span>📊</span><span class="label">Statistics</span></a>
+      <a href="#activity" title="Activity"><span>🔔</span><span class="label">Activity</span></a>
+      <a href="#" title="Customers"><span>👥</span><span class="label">Customers</span></a>
+      <a href="#" title="Settings"><span>⚙️</span><span class="label">Settings</span></a>
+    </nav>
+    <div class="upgrade">Get advanced reports and exports.<button class="btn">Upgrade</button></div>
+  </aside>
+
+  <header class="header">
+    <form class="search" role="search"><input type="search" placeholder="Search orders, customers…" aria-label="Search"></form>
+    <div class="profile">
+      <a href="#activity" class="bell" aria-label="Notifications">🔔</a>
+      <div class="avatar">MS</div>
+      <div class="who"><b>Saravanan</b><br><small>Administrator</small></div>
+    </div>
+  </header>
+
+  <main class="main" id="overview">
+    <div class="title">
+      <div><h1>Dashboard Overview</h1><p class="muted">Sample data for demonstration</p></div>
+      <button class="btn">+ New Order</button>
+    </div>
+
+    <section class="cards" aria-label="Summary">
+      <article class="panel card"><div><span class="muted">Total Revenue</span><strong>₹8,45,200</strong><span class="up">▲ 12.5% this month</span></div><span class="icon">💰</span></article>
+      <article class="panel card"><div><span class="muted">Orders</span><strong>1,284</strong><span class="up">▲ 8.2% this month</span></div><span class="icon">📦</span></article>
+      <article class="panel card"><div><span class="muted">Customers</span><strong>3,672</strong><span class="up">▲ 4.1% this month</span></div><span class="icon">👥</span></article>
+      <article class="panel card"><div><span class="muted">Refunds</span><strong>23</strong><span class="down">▼ 2.4% this month</span></div><span class="icon">↩️</span></article>
+    </section>
+
+    <div class="split">
+      <section class="panel" id="statistics">
+        <h2>Weekly Sales Statistics (₹ thousands)</h2>
+        <div class="chart">
+          <div class="bar"><i style="--h:45%"></i>Mon</div>
+          <div class="bar"><i style="--h:62%"></i>Tue</div>
+          <div class="bar"><i style="--h:53%"></i>Wed</div>
+          <div class="bar"><i style="--h:78%"></i>Thu</div>
+          <div class="bar"><i style="--h:70%"></i>Fri</div>
+          <div class="bar"><i style="--h:90%"></i>Sat</div>
+          <div class="bar"><i style="--h:58%"></i>Sun</div>
+        </div>
+        <div class="mini">
+          <div>Conversion<b>4.8%</b><div class="track"><span style="--w:48%"></span></div></div>
+          <div>Target reached<b>76%</b><div class="track"><span style="--w:76%"></span></div></div>
+          <div>Repeat buyers<b>61%</b><div class="track"><span style="--w:61%"></span></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="activity">
+        <h2>Recent Activity</h2>
+        <ul class="activity">
+          <li><span class="dot"></span><div>New order #1048 received<small>5 minutes ago</small></div></li>
+          <li><span class="dot" style="--c:#16a34a"></span><div>Payment confirmed for #1047<small>22 minutes ago</small></div></li>
+          <li><span class="dot" style="--c:#f59e0b"></span><div>Stock low: Wireless Mouse<small>1 hour ago</small></div></li>
+          <li><span class="dot" style="--c:#06b6d4"></span><div>New customer registered<small>3 hours ago</small></div></li>
+          <li><span class="dot" style="--c:#dc2626"></span><div>Payment failed for #1044<small>Yesterday</small></div></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" id="orders">
+      <div class="table-wrap" tabindex="0">
+        <table>
+          <caption>Recent Transactions</caption>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>#1048</td><td>Ravi Shankar</td><td>Laptop Stand</td><td>04 Dec 2026</td><td>₹2,499</td><td><span class="badge pending">Pending</span></td></tr>
+            <tr><td>#1047</td><td>Priya Nair</td><td>Headphones</td><td>04 Dec 2026</td><td>₹5,999</td><td><span class="badge paid">Paid</span></td></tr>
+            <tr><td>#1046</td><td>John Mathew</td><td>Keyboard</td><td>03 Dec 2026</td><td>₹3,250</td><td><span class="badge paid">Paid</span></td></tr>
+            <tr><td>#1045</td><td>Meera Iyer</td><td>Monitor</td><td>03 Dec 2026</td><td>₹14,800</td><td><span class="badge paid">Paid</span></td></tr>
+            <tr><td>#1044</td><td>Imran Ali</td><td>Webcam</td><td>03 Dec 2026</td><td>₹1,899</td><td><span class="badge failed">Failed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© 2026 Northwind Admin</span><span>Built with HTML and CSS</span></footer>
+</div>
+</body>
+</html>
